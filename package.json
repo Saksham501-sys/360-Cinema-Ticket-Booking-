@@ -1,0 +1,13 @@
+{
+  "name": "reelhaus",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "dependencies": {
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/unbounded": "^5.3.1",
+    "three": "^0.147.0"
+  }
+}

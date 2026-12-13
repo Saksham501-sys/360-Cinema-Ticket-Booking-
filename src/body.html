@@ -1,0 +1,132 @@
+<canvas id="gl" tabindex="0" aria-label="3D cinema hall. Use the arrow keys to move between seats and Enter to select."></canvas>
+
+<header id="film" class="glass">
+  <canvas id="poster" width="210" height="306" role="img" aria-label="Poster: Harry Potter and the Philosopher's Stone lettering over ribbons of light"></canvas>
+  <div class="brandrow">
+    <span class="brand">REELHAUS</span>
+    <button id="theme" type="button" aria-pressed="false" aria-label="Light mode">
+      <svg class="sunicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M19.100 4.900l-1.800 1.800M6.700 17.300l-1.800 1.800"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></svg>
+    </button>
+  </div>
+  <div>
+    <h1 id="filmTitle">Harry Potter <small>and the Philosopher's Stone</small></h1>
+    <p class="meta" id="filmMeta"></p>
+  </div>
+  <button type="button" id="changeFilm" aria-haspopup="dialog"><span class="long">Change film · 6 showing</span><span class="short">6 films</span></button>
+</header>
+
+<nav id="when" class="glass" aria-label="Show date and time">
+  <div id="dates" class="chips" role="group" aria-label="Date"></div>
+  <div id="times" class="chips" role="group" aria-label="Showtime"></div>
+</nav>
+
+<aside id="panel" class="glass" aria-label="Booking">
+  <div class="seg" role="tablist">
+    <button type="button" role="tab" id="tabClasses" aria-selected="true" aria-controls="paneClasses">Seat classes</button>
+    <button type="button" role="tab" id="tabQuality" aria-selected="false" aria-controls="paneQuality">View quality</button>
+  </div>
+  <div class="scroll">
+    <ul id="paneClasses" class="classes" role="tabpanel" aria-labelledby="tabClasses"></ul>
+    <div id="paneQuality" class="quality" role="tabpanel" aria-labelledby="tabQuality" hidden>
+      <div class="ramp" aria-hidden="true"></div>
+      <div class="scale" aria-hidden="true"><span>Poor view</span><span>Best view</span></div>
+      <p class="explain">Each seat is scored out of 100 on distance from the screen, how centred it is and how far you have to look up.</p>
+      <p class="top" id="topSeat"></p>
+    </div>
+    <div class="tickets">
+      <div class="stepper" role="group" aria-label="Number of tickets">
+        <button type="button" id="less" aria-label="One ticket fewer">−</button>
+        <output id="count">2<small>tickets</small></output>
+        <button type="button" id="more" aria-label="One ticket more">+</button>
+      </div>
+      <button type="button" id="best">Best seats for me</button>
+    </div>
+    <div class="yours">
+      <h2>Your seats</h2>
+      <div id="picked"></div>
+    </div>
+  </div>
+  <div class="checkout">
+    <div class="total"><small id="totalLabel">Total</small><output id="total">LKR 0</output></div>
+    <button type="button" id="book" class="primary" disabled>Book seats</button>
+  </div>
+</aside>
+
+<figure id="live" class="glass">
+  <canvas id="liveCanvas" width="640" height="360" role="img" aria-label="Live view from the highlighted seat"></canvas>
+  <figcaption><b id="liveSeat"></b><span class="hint" id="liveHint">Hover any seat</span></figcaption>
+</figure>
+
+<div id="seatbar" class="glass" hidden>
+  <span id="seatText"></span>
+  <span class="score" id="seatScore"></span>
+  <button type="button" id="back">Back to hall</button>
+</div>
+<button type="button" id="reset" hidden>Reset view</button>
+<div id="tip" class="glass" role="tooltip" hidden></div>
+<div id="toast" class="glass" role="status"></div>
+
+<div id="films" hidden>
+  <div class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="filmsTitle">
+    <div class="sheethead">
+      <h2 id="filmsTitle">Now showing</h2>
+      <button type="button" id="closeFilms" aria-label="Close">✕</button>
+    </div>
+    <div id="filmList"></div>
+  </div>
+</div>
+
+<div id="checkout" hidden>
+  <form class="pay" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <header>
+      <div>
+        <span class="brand">REELHAUS PAY</span>
+        <h2 id="payTitle">Payment</h2>
+      </div>
+      <button type="button" id="payClose" aria-label="Back to seats">✕</button>
+      <p>Demo gateway in test mode. No money moves and no card details are collected.</p>
+    </header>
+    <div class="summary">
+      <div><b id="payFilm"></b><span id="payWhen"></span><span id="paySeats"></span></div>
+      <output id="payTotal"></output>
+    </div>
+    <div class="testcard" aria-hidden="true">
+      <i></i><em>TEST ONLY</em>
+      <span id="cardNumber"></span>
+      <small id="cardName"></small>
+    </div>
+    <fieldset id="payMethods">
+      <legend>Pay with</legend>
+      <label class="method"><input type="radio" name="method" value="card" checked><span><b>Test card •••• 4242</b><small>The payment goes through</small></span></label>
+      <label class="method"><input type="radio" name="method" value="decline"><span><b>Test card •••• 0002</b><small>The bank declines it</small></span></label>
+      <label class="method"><input type="radio" name="method" value="wallet"><span><b>Demo mobile wallet</b><small>The payment goes through</small></span></label>
+    </fieldset>
+    <p id="payStatus" role="status"></p>
+    <button type="submit" id="payNow" class="primary"></button>
+  </form>
+</div>
+
+<div id="modal" hidden>
+  <div class="ticket" role="dialog" aria-modal="true" aria-labelledby="tkTitle">
+    <header>
+      <span class="brand">REELHAUS · E-TICKET</span>
+      <h2 id="tkTitle">Harry Potter and the Philosopher's Stone</h2>
+      <p id="tkHall">Hall 1 · Curved LED</p>
+    </header>
+    <dl>
+      <div><dt>Date</dt><dd id="tkDate"></dd></div>
+      <div><dt>Time</dt><dd id="tkTime"></dd></div>
+      <div class="wide"><dt id="tkSeatsLabel">Seats</dt><dd id="tkSeats"></dd></div>
+      <div><dt>View score</dt><dd id="tkScore"></dd></div>
+      <div><dt>Total paid</dt><dd id="tkTotal"></dd></div>
+      <div class="wide"><dt>Paid with</dt><dd id="tkPaid"></dd></div>
+    </dl>
+    <div class="tear"></div>
+    <div class="stub">
+      <canvas id="qr" width="27" height="27" role="img" aria-label="Demo code, not scannable"></canvas>
+      <p><b id="tkRef"></b>Demo ticket. No money moved and the code will not scan.</p>
+    </div>
+    <button type="button" id="done">Done</button>
+  </div>
+</div>
